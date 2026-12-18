@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="成都选车">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-size='32' text-anchor='middle'%3E🚗%3C/text%3E%3C/svg%3E">
-<title>成都看车助手 · MG 07 & 深蓝 L06</title>
+<title>成都看车助手 · MG07 & 深蓝L06 & 海豹06</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -19,50 +19,39 @@
     --border: #e2e8f0;
     --mg: #d9232e;
     --deepal: #0265d2;
+    --byd: #059669;
     --warn: #d97706;
     --ok: #059669;
     --nav-h: 60px;
   }
-  * {
-    box-sizing: border-box; margin: 0; padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
-    height: 100%;
-    overscroll-behavior-y: contain;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-    line-height: 1.5;
+    height: 100%; overscroll-behavior-y: contain; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; line-height: 1.5;
   }
   body {
     padding-bottom: calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));
-    user-select: none;
-    -webkit-user-select: none;
+    user-select: none; -webkit-user-select: none;
   }
   input, textarea, select { user-select: text; -webkit-user-select: text; }
 
-  /* Immersive Topbar */
   .topbar {
     position: sticky; top: 0; z-index: 30;
     background: rgba(15, 23, 42, 0.92);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    color: #fff;
-    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%);
+    color: #fff; padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
     box-shadow: 0 4px 16px rgba(15,23,42,.18);
   }
   .topbar-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .topbar h1 { font-size: 16px; font-weight: 700; letter-spacing: .2px; }
+  .topbar h1 { font-size: 15.5px; font-weight: 700; letter-spacing: .2px; }
   .topbar-stats { font-size: 11px; color: #cbd5e1; margin-top: 5px; display: flex; gap: 6px; flex-wrap: wrap; }
   .stat-pill { background: rgba(255,255,255,.12); padding: 2px 8px; border-radius: 999px; color: #f8fafc; }
 
-  .main { max-width: 960px; margin: 0 auto; padding: 12px 12px 16px; }
+  .main { max-width: 980px; margin: 0 auto; padding: 12px 12px 16px; }
   .tab-page { display: none; animation: fadeIn .16s ease-out; }
   .tab-page.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Common Cards & Buttons */
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 16px;
     padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(15,23,42,.04);
@@ -80,127 +69,80 @@
   .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
   .btn-block { width: 100%; }
 
-  /* Filter Chips */
   .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
     white-space: nowrap; font-size: 12px; font-weight: 600; padding: 7px 13px;
-    border-radius: 999px; border: 1px solid var(--border); background: #fff; color: #334155; cursor: pointer;
-    transition: all .15s;
+    border-radius: 999px; border: 1px solid var(--border); background: #fff; color: #334155; cursor: pointer; transition: all .15s;
   }
   .chip:active { transform: scale(0.95); }
   .chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 
-  /* ==================== INTERACTIVE GESTURE MAP ==================== */
+  /* Map */
   .map-shell {
-    position: relative;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: #f8fafc;
+    position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #f8fafc;
   }
-  .map-shell.fullscreen {
-    position: fixed;
-    inset: 0;
-    z-index: 70;
-    border-radius: 0;
-    border: none;
-    background: #f8fafc;
-  }
+  .map-shell.fullscreen { position: fixed; inset: 0; z-index: 70; border-radius: 0; border: none; background: #f8fafc; }
   .map-viewport {
-    width: 100%;
-    height: 50dvh;
-    min-height: 330px;
-    max-height: 520px;
-    overflow: hidden;
-    position: relative;
-    touch-action: none; /* Critical: prevents browser scroll/pinch conflict */
-    cursor: grab;
+    width: 100%; height: 52dvh; min-height: 340px; max-height: 540px;
+    overflow: hidden; position: relative; touch-action: none; cursor: grab;
   }
   .map-viewport:active { cursor: grabbing; }
-  .map-shell.fullscreen .map-viewport {
-    height: 100dvh;
-    max-height: none;
-  }
-  .map-canvas {
-    width: 1080px;
-    height: 650px;
-    transform-origin: 0 0;
-    will-change: transform;
-  }
-  .map-canvas.smooth {
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .map-canvas svg { width: 1080px; height: 650px; display: block; }
-  .dimmed { opacity: .14; transition: opacity .2s; }
+  .map-shell.fullscreen .map-viewport { height: 100dvh; max-height: none; }
+  .map-canvas { width: 1120px; height: 680px; transform-origin: 0 0; will-change: transform; }
+  .map-canvas.smooth { transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+  .map-canvas svg { width: 1120px; height: 680px; display: block; }
+  .dimmed { opacity: .13; transition: opacity .2s; }
   .active-el { opacity: 1; transition: opacity .2s; }
   .hidden { display: none !important; }
 
-  /* Floating Map Controls */
   .map-controls {
-    position: absolute;
-    right: 10px;
-    top: calc(10px + env(safe-area-inset-top));
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    z-index: 5;
+    position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 5;
   }
-  .map-shell:not(.fullscreen) .map-controls { top: 10px; }
+  .map-shell.fullscreen .map-controls { top: calc(10px + env(safe-area-inset-top)); }
   .map-ctrl-btn {
-    width: 38px; height: 38px;
-    border-radius: 10px;
-    border: 1px solid rgba(226,232,240,.9);
-    background: rgba(255,255,255,.9);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: #0f172a;
-    font-size: 16px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(15,23,42,.12);
+    width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(226,232,240,.9);
+    background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    color: #0f172a; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,.12);
   }
   .map-ctrl-btn:active { transform: scale(0.92); }
   .map-hint-bar {
     position: absolute; left: 10px; top: 10px; z-index: 5;
-    background: rgba(15,23,42,.72); color: #fff;
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    font-size: 11px; padding: 4px 10px; border-radius: 999px;
-    pointer-events: none;
+    background: rgba(15,23,42,.74); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    font-size: 11px; padding: 4px 10px; border-radius: 999px; pointer-events: none;
   }
   .map-shell.fullscreen .map-hint-bar { top: calc(12px + env(safe-area-inset-top)); }
 
-  /* Floating Pin Mini Popup inside Map */
+  .map-legend {
+    display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: #475569; margin-top: 8px; padding: 0 4px;
+  }
+  .map-legend span { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+  .ldot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
   .map-popup {
-    position: absolute;
-    left: 10px; right: 10px; bottom: 10px;
-    z-index: 6;
-    background: rgba(255,255,255,.96);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
-    box-shadow: 0 10px 28px rgba(15,23,42,.18);
-    display: none;
-    animation: slideUp .18s ease-out;
+    position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 6;
+    background: rgba(255,255,255,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+    box-shadow: 0 10px 28px rgba(15,23,42,.18); display: none; animation: slideUp .18s ease-out;
   }
   .map-shell.fullscreen .map-popup { bottom: calc(14px + env(safe-area-inset-bottom)); }
   .map-popup.open { display: block; }
 
-  /* Store Card */
+  /* Store Cards */
   .store-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
     padding: 13px 14px; margin-bottom: 10px; position: relative;
   }
   .store-card.mg { border-left: 4px solid var(--mg); }
   .store-card.dp { border-left: 4px solid var(--deepal); }
+  .store-card.byd { border-left: 4px solid var(--byd); }
   .store-card.warn { border: 1.5px dashed var(--warn); background: #fffbeb; }
   .store-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .badge {
-    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-block;
-  }
+  .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-block; }
   .badge-mg { background: #fef2f2; color: #b91c1c; }
   .badge-dp { background: #eff6ff; color: #1d4ed8; }
+  .badge-byd { background: #ecfdf5; color: #047857; }
   .badge-warn { background: #fef3c7; color: #b45309; }
   .badge-ok { background: #ecfdf5; color: #047857; }
   .badge-gray { background: #f1f5f9; color: #475569; }
@@ -215,8 +157,7 @@
 
   /* Quote Cards */
   .quote-card {
-    background: #fff; border: 1px solid var(--border); border-radius: 14px;
-    padding: 14px; margin-bottom: 12px; position: relative;
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px;
   }
   .quote-card.best { border: 2px solid var(--ok); box-shadow: 0 4px 14px rgba(5,150,105,.12); }
   .quote-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
@@ -230,12 +171,9 @@
   .quote-breakdown { font-size: 12px; color: #475569; margin-bottom: 8px; line-height: 1.6; user-select: text; -webkit-user-select: text; }
   .tag-list { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
   .gift-tag { font-size: 11px; background: #f1f5f9; color: #334155; padding: 2px 7px; border-radius: 5px; }
-  .thumb-img {
-    width: 74px; height: 74px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border);
-    cursor: pointer; margin-top: 4px;
-  }
+  .thumb-img { width: 74px; height: 74px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; margin-top: 4px; }
 
-  /* Modal Bottom Sheet */
+  /* Modal */
   .modal-mask {
     position: fixed; inset: 0; background: rgba(15,23,42,.58);
     backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
@@ -244,9 +182,8 @@
   .modal-mask.open { display: flex; }
   .modal-sheet {
     background: #fff; width: 100%; max-width: 640px; max-height: 90dvh; overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    border-radius: 20px 20px 0 0; padding: 16px 16px calc(22px + env(safe-area-inset-bottom));
-    animation: slideUp .2s cubic-bezier(0.22, 1, 0.36, 1);
+    -webkit-overflow-scrolling: touch; border-radius: 20px 20px 0 0;
+    padding: 16px 16px calc(22px + env(safe-area-inset-bottom)); animation: slideUp .2s cubic-bezier(0.22, 1, 0.36, 1);
   }
   @media (min-width: 641px) {
     .modal-mask { align-items: center; }
@@ -266,16 +203,12 @@
     margin: 12px 0; display: flex; justify-content: space-between; align-items: center; font-size: 13px;
   }
 
-  /* Immersive Frosted Bottom Nav */
+  /* Bottom Nav */
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-    height: calc(var(--nav-h) + env(safe-area-inset-bottom));
-    padding-bottom: env(safe-area-inset-bottom);
-    background: rgba(255,255,255,.88);
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    border-top: 1px solid rgba(226,232,240,.8);
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    height: calc(var(--nav-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+    background: rgba(255,255,255,.88); backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border-top: 1px solid rgba(226,232,240,.8); display: grid; grid-template-columns: repeat(4, 1fr);
   }
   .nav-item {
     border: none; background: transparent; display: flex; flex-direction: column;
@@ -286,12 +219,10 @@
   .nav-item .ico { font-size: 19px; line-height: 1.1; }
   .nav-item.active { color: #0f172a; font-weight: 800; }
 
-  /* Checklist */
   .check-row { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; margin-bottom: 11px; cursor: pointer; }
   .check-row input { width: 18px; height: 18px; margin-top: 2px; accent-color: #0f172a; flex-shrink: 0; }
   .check-row.done span { text-decoration: line-through; color: var(--muted); }
 
-  /* Lightbox */
   .lightbox {
     position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 95;
     display: none; align-items: center; justify-content: center; padding: 16px;
@@ -310,16 +241,14 @@
 </head>
 <body>
 
-<!-- Top Sticky Summary -->
 <header class="topbar">
   <div class="topbar-row">
-    <h1>🚗 成都 T1 4S店实战助手</h1>
+    <h1>🚗 成都 T1 看车实战助手（含比亚迪）</h1>
     <button class="btn btn-ok btn-sm" onclick="openQuoteModal()">+ 记报价</button>
   </div>
   <div class="topbar-stats" id="topStats">
     <span class="stat-pill">已逛 0 家店</span>
     <span class="stat-pill">已录 0 份报价</span>
-    <span class="stat-pill">MG基准 12.68万 | 560U基准 13.7万</span>
   </div>
 </header>
 
@@ -329,9 +258,9 @@
   <section class="tab-page active" id="tab-map">
     <div class="chips">
       <button class="chip active" onclick="setRouteMode('all', this)">全部路线</button>
-      <button class="chip" onclick="setRouteMode('A1', this)">路线A1（推荐交叉）</button>
+      <button class="chip" onclick="setRouteMode('A1', this)">路线A1（城南-双流首选）</button>
       <button class="chip" onclick="setRouteMode('A2', this)">路线A2（同品牌连跑）</button>
-      <button class="chip" onclick="setRouteMode('B', this)">路线B（城东防撞单）</button>
+      <button class="chip" onclick="setRouteMode('B', this)">路线B（城东-龙泉）</button>
     </div>
 
     <div class="card" style="padding:10px;">
@@ -347,113 +276,165 @@
 
         <div class="map-viewport" id="mapViewport">
           <div class="map-canvas" id="mapCanvas">
-            <svg viewBox="0 0 1080 650" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 1120 680" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#0f766e"/></marker>
-                <marker id="arrA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#0284c7"/></marker>
+                <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#334155"/></marker>
+                <marker id="arrA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#ea580c"/></marker>
                 <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#7c3aed"/></marker>
               </defs>
-              <rect width="1080" height="650" fill="#fbfcfe"/>
-              <ellipse cx="510" cy="285" rx="420" ry="255" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="9,6"/>
-              <text x="510" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">成都绕城高速</text>
-              <ellipse cx="510" cy="285" rx="215" ry="140" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,5"/>
-              <text x="510" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">成都三环路</text>
-              <circle cx="510" cy="285" r="4.5" fill="#475569"/>
-              <text x="510" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">天府广场</text>
+              <rect width="1120" height="680" fill="#fbfcfe"/>
+              <ellipse cx="520" cy="285" rx="425" ry="260" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="9,6"/>
+              <text x="520" y="21" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">成都绕城高速</text>
+              <ellipse cx="520" cy="285" rx="215" ry="140" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,5"/>
+              <text x="520" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">成都三环路</text>
+              <circle cx="520" cy="285" r="4.5" fill="#475569"/>
+              <text x="520" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">天府广场</text>
 
-              <!-- Route A1 -->
+              <!-- Route A1 Path -->
               <g id="svg-A1">
-                <path d="M478 412 Q435 438 400 470" fill="none" stroke="#0f766e" stroke-width="3.4" marker-end="url(#arrA)"/>
-                <path d="M372 486 Q335 505 310 518" fill="none" stroke="#0f766e" stroke-width="3.4" marker-end="url(#arrA)"/>
-                <path d="M278 536 Q210 564 156 590" fill="none" stroke="#0f766e" stroke-width="3.4" marker-end="url(#arrA)"/>
+                <path d="M489 406 L481 421" fill="none" stroke="#334155" stroke-width="2.4" stroke-dasharray="3,2"/>
+                <path d="M466 442 Q430 462 399 480" fill="none" stroke="#334155" stroke-width="3.2" marker-end="url(#arrA)"/>
+                <path d="M372 496 Q334 514 306 528" fill="none" stroke="#334155" stroke-width="3.2" marker-end="url(#arrA)"/>
+                <path d="M278 543 Q210 568 160 588" fill="none" stroke="#334155" stroke-width="3.2" marker-end="url(#arrA)"/>
+                <path d="M140 608 L131 624" fill="none" stroke="#334155" stroke-width="2.4" stroke-dasharray="3,2"/>
               </g>
-              <!-- Route A2 -->
+
+              <!-- Route A2 Path -->
               <g id="svg-A2" class="hidden">
-                <path d="M372 486 Q335 505 310 518" fill="none" stroke="#0284c7" stroke-width="3.4" marker-end="url(#arrA2)"/>
-                <path d="M278 536 Q210 564 156 590" fill="none" stroke="#0284c7" stroke-width="3.4" marker-end="url(#arrA2)"/>
-                <path d="M156 595 C270 622, 440 548, 482 424" fill="none" stroke="#0284c7" stroke-width="3.2" stroke-dasharray="6,4" marker-end="url(#arrA2)"/>
+                <path d="M372 496 Q334 514 306 528" fill="none" stroke="#ea580c" stroke-width="3.2" marker-end="url(#arrA2)"/>
+                <path d="M278 543 Q210 568 160 588" fill="none" stroke="#ea580c" stroke-width="3.2" marker-end="url(#arrA2)"/>
+                <path d="M158 602 C275 642, 435 552, 488 408" fill="none" stroke="#ea580c" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arrA2)"/>
               </g>
-              <!-- Route B -->
+
+              <!-- Route B Path -->
               <g id="svg-B">
-                <path d="M768 148 L830 176" fill="none" stroke="#7c3aed" stroke-width="3.4" marker-end="url(#arrB)"/>
-                <path d="M848 196 Q900 315 884 435" fill="none" stroke="#7c3aed" stroke-width="3.4" marker-end="url(#arrB)"/>
-                <path d="M866 442 Q800 365 750 278" fill="none" stroke="#7c3aed" stroke-width="2.8" marker-end="url(#arrB)"/>
-                <path d="M864 452 Q788 434 714 404" fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-dasharray="5,4" marker-end="url(#arrB)"/>
+                <path d="M770 138 L830 162" fill="none" stroke="#7c3aed" stroke-width="3.2" marker-end="url(#arrB)"/>
+                <path d="M852 182 Q910 320 892 450" fill="none" stroke="#7c3aed" stroke-width="3.2" marker-end="url(#arrB)"/>
+                <path d="M874 456 Q810 355 752 256" fill="none" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#arrB)"/>
+                <path d="M872 464 Q790 424 712 384" fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#arrB)"/>
               </g>
 
-              <!-- Nodes A -->
+              <!-- Nodes A (MG + Deepal + BYD) -->
               <g id="nodes-A">
-                <g class="map-node" data-store="warn288" transform="translate(435,440)" style="cursor:pointer">
-                  <circle r="9" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
-                  <rect x="-142" y="-12" width="130" height="24" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
-                  <text x="-77" y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">⚠ 益新288众诚(勿留号)</text>
+                <!-- Warning -->
+                <g class="map-node" data-store="warn288" transform="translate(418,450)" style="cursor:pointer">
+                  <circle r="8.5" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+                  <rect x="-140" y="-12" width="128" height="24" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+                  <text x="-76" y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">⚠ 益新288众诚(勿留号)</text>
                 </g>
-                <g class="map-node" data-store="mg_xinyuansu" transform="translate(486,404)" style="cursor:pointer">
-                  <circle r="14" fill="#d9232e" stroke="#fff" stroke-width="2.5"/>
-                  <text id="m-a-new" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">A①</text>
-                  <rect x="18" y="-20" width="178" height="40" rx="8" fill="#fff" stroke="#fecaca"/>
-                  <text x="25" y="-3" font-size="11.5" font-weight="800" fill="#991b1b">新元素 MG (火车南站1689)</text>
-                  <text x="25" y="12" font-size="9.5" fill="#64748b">双六星老店 · 大配件库</text>
+
+                <!-- A1: 新元素 MG -->
+                <g class="map-node" data-store="mg_xinyuansu" transform="translate(495,392)" style="cursor:pointer">
+                  <circle r="13" fill="#d9232e" stroke="#fff" stroke-width="2.5"/>
+                  <text id="m-a-new" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">A①</text>
+                  <rect x="18" y="-20" width="178" height="38" rx="7" fill="#fff" stroke="#fecaca"/>
+                  <text x="25" y="-3" font-size="11" font-weight="800" fill="#991b1b">新元素 MG (火车南站1689)</text>
+                  <text x="25" y="11" font-size="9.5" fill="#64748b">双六星老店 · 大配件库</text>
                 </g>
-                <g class="map-node" data-store="dp_wanyou_gx" transform="translate(386,478)" style="cursor:pointer">
-                  <circle r="14" fill="#0265d2" stroke="#fff" stroke-width="2.5"/>
-                  <text id="m-a-wy" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">A②</text>
-                  <rect x="18" y="-20" width="186" height="40" rx="8" fill="#fff" stroke="#bfdbfe"/>
-                  <text x="25" y="-3" font-size="11.5" font-weight="800" fill="#1e40af">深蓝·万友高新 (益新688)</text>
-                  <text x="25" y="12" font-size="9.5" fill="#64748b">央企直属 · 高新区消费补贴</text>
+
+                <!-- A1旁: 比亚迪 兴世达 -->
+                <g class="map-node" data-store="byd_xingshida" transform="translate(478,434)" style="cursor:pointer">
+                  <circle r="12" fill="#059669" stroke="#fff" stroke-width="2.5"/>
+                  <text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">比①</text>
+                  <rect x="18" y="-18" width="194" height="38" rx="7" fill="#fff" stroke="#a7f3d0"/>
+                  <text x="25" y="-1" font-size="11" font-weight="800" fill="#065f46">比亚迪·兴世达 (同路1958号)</text>
+                  <text x="25" y="13" font-size="9.5" fill="#64748b">顺脚看230+天神之眼B/高新区补</text>
                 </g>
-                <g class="map-node" data-store="dp_zc_cs" transform="translate(294,524)" style="cursor:pointer">
-                  <circle r="14" fill="#0265d2" stroke="#fff" stroke-width="2.5"/>
-                  <text id="m-a-zc" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">A③</text>
-                  <rect x="18" y="-18" width="188" height="40" rx="8" fill="#fff" stroke="#bfdbfe"/>
-                  <text x="25" y="-1" font-size="11.5" font-weight="800" fill="#1e40af">深蓝·众诚成双 (智星二路18)</text>
-                  <text x="25" y="14" font-size="9.5" fill="#64748b">一类维修 · 自建烤漆/压价店</text>
+
+                <!-- A2: 万友高新深蓝 -->
+                <g class="map-node" data-store="dp_wanyou_gx" transform="translate(385,488)" style="cursor:pointer">
+                  <circle r="13" fill="#0265d2" stroke="#fff" stroke-width="2.5"/>
+                  <text id="m-a-wy" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">A②</text>
+                  <rect x="18" y="-18" width="186" height="38" rx="7" fill="#fff" stroke="#bfdbfe"/>
+                  <text x="25" y="-1" font-size="11" font-weight="800" fill="#1e40af">深蓝·万友高新 (益新688)</text>
+                  <text x="25" y="13" font-size="9.5" fill="#64748b">央企直属 · 高新区消费补贴</text>
                 </g>
-                <g class="map-node" data-store="mg_guangjue" transform="translate(142,596)" style="cursor:pointer">
-                  <circle r="14" fill="#d9232e" stroke="#fff" stroke-width="2.5"/>
-                  <text id="m-a-gj" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">A④</text>
-                  <rect x="18" y="-20" width="188" height="40" rx="8" fill="#fff" stroke="#fecaca"/>
-                  <text x="25" y="-3" font-size="11.5" font-weight="800" fill="#991b1b">成都广爵 MG (双流龙桥112)</text>
-                  <text x="25" y="12" font-size="9.5" fill="#64748b">1200㎡/20工位 · 终极压价</text>
+
+                <!-- A3: 众诚成双深蓝 -->
+                <g class="map-node" data-store="dp_zc_cs" transform="translate(292,536)" style="cursor:pointer">
+                  <circle r="13" fill="#0265d2" stroke="#fff" stroke-width="2.5"/>
+                  <text id="m-a-zc" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">A③</text>
+                  <rect x="18" y="-16" width="188" height="38" rx="7" fill="#fff" stroke="#bfdbfe"/>
+                  <text x="25" y="1" font-size="11" font-weight="800" fill="#1e40af">深蓝·众诚成双 (智星二路18)</text>
+                  <text x="25" y="15" font-size="9.5" fill="#64748b">一类维修 · 自建烤漆/压价店</text>
+                </g>
+
+                <!-- A4: 成都广爵 MG -->
+                <g class="map-node" data-store="mg_guangjue" transform="translate(145,594)" style="cursor:pointer">
+                  <circle r="13" fill="#d9232e" stroke="#fff" stroke-width="2.5"/>
+                  <text id="m-a-gj" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">A④</text>
+                  <rect x="18" y="-20" width="188" height="38" rx="7" fill="#fff" stroke="#fecaca"/>
+                  <text x="25" y="-3" font-size="11" font-weight="800" fill="#991b1b">成都广爵 MG (双流龙桥112)</text>
+                  <text x="25" y="11" font-size="9.5" fill="#64748b">1200㎡/20工位 · 终极压价</text>
+                </g>
+
+                <!-- A4旁: 比亚迪 港宏博泰 -->
+                <g class="map-node" data-store="byd_ganghong" transform="translate(128,638)" style="cursor:pointer">
+                  <circle r="12" fill="#059669" stroke="#fff" stroke-width="2.5"/>
+                  <text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">比②</text>
+                  <rect x="18" y="-17" width="198" height="36" rx="7" fill="#fff" stroke="#a7f3d0"/>
+                  <text x="25" y="-1" font-size="11" font-weight="800" fill="#065f46">比亚迪·港宏博泰 (同街168号)</text>
+                  <text x="25" y="12" font-size="9.5" fill="#64748b">港宏大集团 · 压230B底价(与兴世达互压)</text>
                 </g>
               </g>
 
-              <!-- Nodes B -->
+              <!-- Nodes B (MG + Deepal + BYD) -->
               <g id="nodes-B">
-                <g class="map-node" data-store="mg_jinshun_cd" transform="translate(756,142)" style="cursor:pointer">
-                  <circle r="14" fill="#d9232e" stroke="#fff" stroke-width="2.5"/>
-                  <text y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">B①</text>
-                  <rect x="-186" y="-20" width="168" height="40" rx="8" fill="#fff" stroke="#fecaca"/>
-                  <text x="-179" y="-3" font-size="11.5" font-weight="800" fill="#991b1b">金顺智远 MG (成致路1号)</text>
-                  <text x="-179" y="12" font-size="9.5" fill="#64748b">金顺22店 · 成华补贴套底价</text>
+                <g class="map-node" data-store="mg_jinshun_cd" transform="translate(756,132)" style="cursor:pointer">
+                  <circle r="13" fill="#d9232e" stroke="#fff" stroke-width="2.5"/>
+                  <text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">B①</text>
+                  <rect x="-186" y="-20" width="168" height="38" rx="7" fill="#fff" stroke="#fecaca"/>
+                  <text x="-179" y="-3" font-size="11" font-weight="800" fill="#991b1b">金顺智远 MG (成致路1号)</text>
+                  <text x="-179" y="11" font-size="9.5" fill="#64748b">金顺22店 · 成华补贴套底价</text>
                 </g>
-                <g class="map-node" data-store="mg_zhonghe" transform="translate(842,182)" style="cursor:pointer">
-                  <circle r="14" fill="#d9232e" stroke="#fff" stroke-width="2.5"/>
-                  <text y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">B②</text>
-                  <rect x="18" y="-20" width="184" height="40" rx="8" fill="#fff" stroke="#fecaca"/>
-                  <text x="25" y="-3" font-size="11.5" font-weight="800" fill="#991b1b">众合名扬 MG (成致路对面)</text>
-                  <text x="25" y="12" font-size="9.5" fill="#64748b">16年双五星 · 免费上门保养</text>
+                <g class="map-node" data-store="mg_zhonghe" transform="translate(844,168)" style="cursor:pointer">
+                  <circle r="13" fill="#d9232e" stroke="#fff" stroke-width="2.5"/>
+                  <text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">B②</text>
+                  <rect x="18" y="-20" width="184" height="38" rx="7" fill="#fff" stroke="#fecaca"/>
+                  <text x="25" y="-3" font-size="11" font-weight="800" fill="#991b1b">众合名扬 MG (成致路对面)</text>
+                  <text x="25" y="11" font-size="9.5" fill="#64748b">16年双五星 · 免费上门保养</text>
                 </g>
-                <g class="map-node" data-store="dp_wanyou_lq" transform="translate(880,450)" style="cursor:pointer">
-                  <circle r="14" fill="#0265d2" stroke="#fff" stroke-width="2.5"/>
-                  <text y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">B③</text>
-                  <rect x="-186" y="17" width="196" height="40" rx="8" fill="#fff" stroke="#bfdbfe"/>
-                  <text x="-179" y="34" font-size="11.5" font-weight="800" fill="#1e40af">深蓝·万友龙泉 (南二路566)</text>
-                  <text x="-179" y="49" font-size="9.5" fill="#64748b">央企大园区 · 套标准底价</text>
+                <g class="map-node" data-store="dp_zc_ch" transform="translate(740,242)" style="cursor:pointer">
+                  <circle r="13" fill="#0265d2" stroke="#fff" stroke-width="2.5"/>
+                  <text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">B④a</text>
+                  <rect x="-190" y="-20" width="174" height="38" rx="7" fill="#fff" stroke="#bfdbfe"/>
+                  <text x="-183" y="-3" font-size="11" font-weight="800" fill="#1e40af">深蓝·众诚成华 (东三环85)</text>
+                  <text x="-183" y="11" font-size="9.5" fill="#64748b">B④二选一 · 一类大店压价</text>
                 </g>
-                <g class="map-node" data-store="dp_zc_ch" transform="translate(740,264)" style="cursor:pointer">
-                  <circle r="14" fill="#0265d2" stroke="#fff" stroke-width="2.5"/>
-                  <text y="4" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">B④a</text>
-                  <rect x="-190" y="-20" width="174" height="40" rx="8" fill="#fff" stroke="#bfdbfe"/>
-                  <text x="-183" y="-3" font-size="11.5" font-weight="800" fill="#1e40af">深蓝·众诚成华 (东三环85)</text>
-                  <text x="-183" y="12" font-size="9.5" fill="#64748b">B④二选一 · 一类大店压价</text>
+                <g class="map-node" data-store="byd_jintai" transform="translate(740,292)" style="cursor:pointer">
+                  <circle r="12" fill="#059669" stroke="#fff" stroke-width="2.5"/>
+                  <text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">比东1</text>
+                  <rect x="-194" y="-18" width="178" height="38" rx="7" fill="#fff" stroke="#a7f3d0"/>
+                  <text x="-187" y="-1" font-size="11" font-weight="800" fill="#065f46">比亚迪·锦泰鑫洋 (隔壁87号)</text>
+                  <text x="-187" y="13" font-size="9.5" fill="#64748b">锦泰集团 · 就在85号深蓝旁</text>
                 </g>
-                <g class="map-node" data-store="dp_zc_jj" transform="translate(700,396)" style="cursor:pointer">
-                  <circle r="14" fill="#0265d2" stroke="#fff" stroke-width="2.5"/>
-                  <text y="4" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">B④b</text>
-                  <rect x="-190" y="-20" width="174" height="40" rx="8" fill="#fff" stroke="#bfdbfe"/>
-                  <text x="-183" y="-3" font-size="11.5" font-weight="800" fill="#1e40af">深蓝·众诚锦江 (锦逸路49)</text>
-                  <text x="-183" y="12" font-size="9.5" fill="#64748b">B④二选一 · 4.9分三圣乡</text>
+                <g class="map-node" data-store="dp_zc_jj" transform="translate(696,376)" style="cursor:pointer">
+                  <circle r="13" fill="#0265d2" stroke="#fff" stroke-width="2.5"/>
+                  <text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">B④b</text>
+                  <rect x="-190" y="-20" width="174" height="38" rx="7" fill="#fff" stroke="#bfdbfe"/>
+                  <text x="-183" y="-3" font-size="11" font-weight="800" fill="#1e40af">深蓝·众诚锦江 (锦逸路49)</text>
+                  <text x="-183" y="11" font-size="9.5" fill="#64748b">B④二选一 · 4.9分三圣乡</text>
+                </g>
+                <g class="map-node" data-store="byd_xiwu" transform="translate(712,428)" style="cursor:pointer">
+                  <circle r="12" fill="#059669" stroke="#fff" stroke-width="2.5"/>
+                  <text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">比东2</text>
+                  <rect x="-196" y="-18" width="180" height="38" rx="7" fill="#fff" stroke="#a7f3d0"/>
+                  <text x="-189" y="-1" font-size="11" font-weight="800" fill="#065f46">比亚迪·西物海翔 (三圣乡)</text>
+                  <text x="-189" y="13" font-size="9.5" fill="#64748b">省属国企西物 · 与锦泰不同老板</text>
+                </g>
+                <g class="map-node" data-store="dp_wanyou_lq" transform="translate(888,466)" style="cursor:pointer">
+                  <circle r="13" fill="#0265d2" stroke="#fff" stroke-width="2.5"/>
+                  <text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">B③</text>
+                  <rect x="-170" y="17" width="192" height="36" rx="7" fill="#fff" stroke="#bfdbfe"/>
+                  <text x="-163" y="33" font-size="11" font-weight="800" fill="#1e40af">深蓝·万友龙泉 (南二路566)</text>
+                  <text x="-163" y="46" font-size="9.5" fill="#64748b">央企大园区 · 套标准底价</text>
+                </g>
+                <g class="map-node" data-store="byd_ruian" transform="translate(916,546)" style="cursor:pointer">
+                  <circle r="11" fill="#059669" stroke="#fff" stroke-width="2"/>
+                  <text y="3.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">比龙</text>
+                  <rect x="-192" y="-16" width="176" height="36" rx="7" fill="#fff" stroke="#a7f3d0"/>
+                  <text x="-185" y="0" font-size="10.5" font-weight="800" fill="#065f46">比亚迪·瑞安海翔 (南二路666)</text>
+                  <text x="-185" y="13" font-size="9.5" fill="#64748b">龙泉同街顺路 · 海洋网大店</text>
                 </g>
               </g>
 
@@ -475,18 +456,22 @@
             </svg>
           </div>
         </div>
-
-        <!-- Floating Store Popup inside Map -->
         <div class="map-popup" id="mapPopup"></div>
+      </div>
+
+      <div class="map-legend">
+        <span><i class="ldot" style="background:var(--mg)"></i>MG名爵</span>
+        <span><i class="ldot" style="background:var(--deepal)"></i>深蓝汽车</span>
+        <span><i class="ldot" style="background:var(--byd)"></i>比亚迪海洋网</span>
+        <span><i class="ldot" style="background:var(--warn)"></i>勿进留号</span>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>🎯 路线与防撞单攻略</span></div>
+      <div class="card-title"><span>🎯 三品牌顺路打法（零绕路）</span></div>
       <div style="font-size:12.5px;color:#334155;line-height:1.65;" id="routeTipsBox">
-        • <b>路线 A1（推荐）</b>：新元素MG(套价) → 万友深蓝688(套价) → 众诚深蓝18(亮底牌压价) → 广爵MG(亮底牌终极压价)。<br>
-        • <b>防撞单铁律</b>：路过<b>益新大道288号</b>千万别进店留电话，它和智星二路18号同属众诚集团，留了号会锁死压价空间！<br>
-        • <b>想回高新区新元素/万友提车</b>：不用跑回头路，拿到第③④家底价单直接拍照发微信给前两家销售问能不能跟价+叠加高新区补。
+        • <b>路线 A1（城南—双流推荐）</b>：新元素MG(1689) → <b>顺脚进比亚迪兴世达(1958)</b> → 万友深蓝(688) → 众诚深蓝(18) → 广爵MG(112) → <b>顺脚进比亚迪港宏博泰(168)</b>。<br>
+        • <b>防撞单提示</b>：益新大道288号别进；两家比亚迪（兴世达 vs 港宏博泰）老板不同，刚好拿前一家报价去后一家压“230+天神之眼B”现车！
       </div>
     </div>
   </section>
@@ -499,6 +484,7 @@
       <button class="chip" onclick="filterStores('B', this)">路线B (城东-龙泉)</button>
       <button class="chip" onclick="filterStores('MG', this)">只看 MG</button>
       <button class="chip" onclick="filterStores('DP', this)">只看 深蓝</button>
+      <button class="chip" onclick="filterStores('BYD', this)">只看 比亚迪</button>
     </div>
     <div id="storeList"></div>
   </section>
@@ -512,30 +498,29 @@
       </div>
       <div style="display:flex;gap:6px;">
         <button class="btn btn-primary btn-sm" onclick="openQuoteModal()">+ 添加报价单</button>
-        <button class="btn btn-outline btn-sm" onclick="copyReport()">📋 复制比价战报</button>
+        <button class="btn btn-outline btn-sm" onclick="copyReport()">📋 复制战报</button>
       </div>
     </div>
 
     <div class="chips">
       <button class="chip active" onclick="filterQuotes('all', this)">全部车型</button>
-      <button class="chip" onclick="filterQuotes('MG 07 245激光版', this)">MG 07 245</button>
-      <button class="chip" onclick="filterQuotes('深蓝 L06 560U(纯电)', this)">L06 560U(纯电)</button>
-      <button class="chip" onclick="filterQuotes('深蓝 L06 245U+(增程)', this)">L06 245U+(增程)</button>
+      <button class="chip" onclick="filterQuotes('MG 07 245激光版', this)">MG07 245</button>
+      <button class="chip" onclick="filterQuotes('深蓝 L06 560U(纯电)', this)">L06 560U</button>
+      <button class="chip" onclick="filterQuotes('深蓝 L06 245U+(增程)', this)">L06 245U+</button>
+      <button class="chip" onclick="filterQuotes('海豹06 DM-i 230尊享+天神之眼B', this)">海豹06 230+B</button>
+      <button class="chip" onclick="filterQuotes('海豹06 DM-i 320旗舰', this)">海豹06 320旗舰</button>
     </div>
 
     <div id="quoteList"></div>
 
-    <!-- High-interest loan trap calculator -->
     <div class="card">
       <div class="card-title"><span>🧮 销售“高息贷款降裸车”防坑计算器</span></div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
-        很多店说“贷10万给额外现金优惠”，其实返点从你利息里出，算一下真实净赚还是倒贴：
-      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">测算“贷10万给额外现金优惠”到底是赚了还是被利息吃掉：</div>
       <div class="form-grid">
         <div class="field"><label>贷款额外给的裸车优惠(元)</label><input type="number" id="lc-disc" value="6000" oninput="calcLoanTrap()"></div>
         <div class="field"><label>贷款金额(元)</label><input type="number" id="lc-amt" value="100000" oninput="calcLoanTrap()"></div>
-        <div class="field"><label>年化费率/利率(%)(常见4%~5%)</label><input type="number" id="lc-rate" step="0.1" value="4.5" oninput="calcLoanTrap()"></div>
-        <div class="field"><label>强制还款月数(如违约期24月)</label><input type="number" id="lc-mon" value="24" oninput="calcLoanTrap()"></div>
+        <div class="field"><label>年化费率/利率(%)</label><input type="number" id="lc-rate" step="0.1" value="4.5" oninput="calcLoanTrap()"></div>
+        <div class="field"><label>强制还款月数(违约期)</label><input type="number" id="lc-mon" value="24" oninput="calcLoanTrap()"></div>
         <div class="field form-full"><label>金融服务费 / GPS费(元)</label><input type="number" id="lc-fee" value="3000" oninput="calcLoanTrap()"></div>
       </div>
       <div class="live-preview" id="lc-result" style="margin-bottom:0;"><span>测算中...</span></div>
@@ -554,34 +539,34 @@
   <!-- ==================== TAB 4: CHECKLIST & GUIDE ==================== -->
   <section class="tab-page" id="tab-guide">
     <div class="card">
-      <div class="card-title"><span>🎯 三台车底线与溢价速查锚点</span></div>
+      <div class="card-title"><span>🎯 四车底线与核心定位速查</span></div>
       <div style="font-size:12.5px;line-height:1.7;">
-        • <b style="color:var(--mg)">MG 07 245 激光版 (26款插混)</b>：限时裸车 <b>11.59万</b> / 常规落地 <b>~12.68万</b>。核心赢在 Momenta R7城区智驾 + 真掀背尾门 + 21扬声器 + 6年15万km质保。<br>
-        • <b style="color:var(--deepal)">深蓝 L06 560U 激光版 (27款纯电)</b>：限时裸车 <b>12.69万</b>（砍价目标 <b>12.0~12.4万</b> / 落地 ~13.2~13.8万）。溢价泡沫极低，赢在 5.9s后驱 + 第四代磁流变 + AR-HUD + 央企万友售后。<br>
-        • <b style="color:#6366f1">深蓝 L06 245U+ 激光版 (26款增程)</b>：折后约 <b>13.86万</b>（含约1.1~1.7万泡沫）；<b>至少谈到优惠1.5万（裸车≤13.2万）</b> 才值得考虑，否则直接买MG 07。
+        • <b style="color:var(--mg)">MG 07 245 激光版 (26款插混)</b>：限时裸车 <b>11.59万</b> / 落地 <b>~12.68万</b>。性价比王，Momenta R7城区智驾 + 真掀背大尾门 + 21扬声器 + 82kW有力发动机 + 6年15万km质保。<br>
+        • <b style="color:var(--deepal)">深蓝 L06 560U 激光版 (27款纯电)</b>：限时 <b>12.69万</b>（目标 <b>12.0~12.4万</b> / 落地 ~13.2~13.8万）。有家充首选，5.9s后驱 + 第四代磁流变 + AR-HUD + 央企万友网点。<br>
+        • <b style="color:#6366f1">深蓝 L06 245U+ 激光版 (26款增程)</b>：折后 <b>13.86万</b>；至少砍到 <b>≤13.2万</b>（优惠1.5万+）且确认送齐磁流变+舒享包才划算。<br>
+        • <b style="color:var(--byd)">海豹 06 DM-i 230尊享+天神之眼B (总指导13.19万)</b>：出门先电联确认是否有加装现车！理想砍价目标 <b>12.1~12.4万</b>（落地~13.3万），底线 <b>≤12.7万</b>（再贵不如上 320旗舰 或直接提 MG 07）。
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>✅ 周末看车 & 逛车间清单</span></div>
+      <div class="card-title"><span>✅ 周末看车 & 验车间清单</span></div>
       <div id="checklistWrap"></div>
     </div>
 
     <div class="card">
       <div class="card-title"><span>🛡 签合同与砍价 5 条铁律</span></div>
       <div style="font-size:12.5px;color:#334155;line-height:1.7;">
-        1. <b>问清区级消费补贴</b>：高新/双流/成华云闪付补贴名额与截止期，以及是否和厂补/置换冲突。<br>
-        2. <b>赠品折现优先</b>：别把几千块算进“仅限本店用的多次基础保养券”，优先要现金直减或全国通兑APP积分/首年交强险。<br>
-        3. <b>增程245U+防减配陷阱</b>：白纸黑字写明免费送 3,999 元磁流变悬架 + 2,999 元舒享包（方向盘加热+主驾按摩/腰托）。<br>
-        4. <b>2027跨年车船税提醒</b>：2027年1月1日起上牌，插混/增程（1.5L）每年多约 300~420 元车船税，纯电仍为 0。<br>
-        5. <b>对公账户铁律</b>：定金与车款收款方抬头必须与合同 4S 店公司全称一致，绝不转销售个人；非现车写明交车死线与超期退定。
+        1. <b>海豹06选装现车必查B柱铭牌</b>：若库龄超过3~4个月，更有理由按“滞销选装库存车”把 1.2万选装包砍到 7折（裸车12.3万上下）。<br>
+        2. <b>问清区级消费补贴</b>：高新/双流/成华云闪付补贴名额与截止期，以及是否和厂补/置换冲突。<br>
+        3. <b>赠品折现优先</b>：别把几千块算进“仅限本店用的多次基础保养券”，优先要现金直减或全国通兑积分/首年交强险。<br>
+        4. <b>2027跨年车船税</b>：2027年1月1日起上牌，插混/增程（1.5L）每年多约 300~420 元车船税，纯电仍为 0。<br>
+        5. <b>对公账户铁律</b>：定金与车款收款方抬头必须与合同 4S 店公司全称一致，绝不转销售个人。
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- Bottom Navigation -->
 <nav class="bottom-nav">
   <button class="nav-item active" onclick="switchTab('map', this)"><span class="ico">🗺️</span><span>路线图</span></button>
   <button class="nav-item" onclick="switchTab('stores', this)"><span class="ico">🏪</span><span>门店库</span></button>
@@ -589,7 +574,7 @@
   <button class="nav-item" onclick="switchTab('guide', this)"><span class="ico">✅</span><span>攻略清单</span></button>
 </nav>
 
-<!-- Quote Add/Edit Modal -->
+<!-- Quote Modal -->
 <div class="modal-mask" id="quoteModal">
   <div class="modal-sheet">
     <div class="modal-head">
@@ -613,12 +598,14 @@
             <option value="MG 07 245激光版">MG 07 245 激光版（26款插混 · 基准11.59万）</option>
             <option value="深蓝 L06 560U(纯电)">深蓝 L06 560U 激光版（27款纯电 · 限时12.69万）</option>
             <option value="深蓝 L06 245U+(增程)">深蓝 L06 245U+ 激光版（26款增程 · 折后13.86万）</option>
+            <option value="海豹06 DM-i 230尊享+天神之眼B">海豹06 DM-i 230尊享+天神之眼B（总指导13.19万）</option>
+            <option value="海豹06 DM-i 320旗舰">海豹06 DM-i 320旗舰（27款 · 指导14.19万）</option>
             <option value="其他对比车型">其他对比车型</option>
           </select>
         </div>
         <div class="field">
           <label>开票裸车价 (万元) *</label>
-          <input type="number" id="q-bare" step="0.01" placeholder="如 11.59" required oninput="autoCalcTax();updateLivePreview()">
+          <input type="number" id="q-bare" step="0.01" placeholder="如 12.30" required oninput="autoCalcTax();updateLivePreview()">
         </div>
         <div class="field">
           <label>购置税 (元 · 默认5%)</label>
@@ -653,16 +640,16 @@
           <input type="number" id="q-sub" value="0" oninput="updateLivePreview()">
         </div>
         <div class="field">
-          <label>现车与交车周期</label>
-          <input type="text" id="q-stock" placeholder="如：有现车 / 等15天">
+          <label>现车与生产日期/交期</label>
+          <input type="text" id="q-stock" placeholder="如：有10月现车 / 需等20天">
         </div>
         <div class="field form-full">
           <label>赠送赠品/包含选装包（逗号分隔）</label>
-          <input type="text" id="q-gifts" placeholder="如：全车膜, 脚垫, 送交强险, 含磁流变+舒享包">
+          <input type="text" id="q-gifts" placeholder="如：全车膜, 脚垫, 含天神之眼B, 送保养">
         </div>
         <div class="field">
           <label>销售姓名/电话</label>
-          <input type="text" id="q-sales" placeholder="方便后续微信联系">
+          <input type="text" id="q-sales" placeholder="方便后续联系">
         </div>
         <div class="field">
           <label>附报价单照片（自动压缩）</label>
@@ -674,7 +661,7 @@
         </div>
         <div class="field form-full">
           <label>备注</label>
-          <textarea id="q-note" rows="2" placeholder="如：是否要求店内买全险、车间参观印象等"></textarea>
+          <textarea id="q-note" rows="2" placeholder="如：库龄、保险要求、车间印象"></textarea>
         </div>
       </div>
 
@@ -694,15 +681,12 @@
   </div>
 </div>
 
-<!-- Lightbox -->
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
   <img id="lightboxImg" src="">
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
-// ==================== STORES & CHECKLIST DATA ====================
 const STORES = [
   {
     id: 'mg_xinyuansu', brand: 'MG', route: 'A', tag: 'A①',
@@ -710,8 +694,17 @@ const STORES = [
     group: '新元素汽车集团（本土奥迪豪车巨头）',
     addr: '成都市高新区火车南站西路1689号',
     phone: '028-85122033',
-    role: '套信息 + 规范试驾（或回高新压价收尾）',
-    repair: 'T1级：19年老店，上汽销售/售后双六星；建有西南名爵大配件库房、备替换车与救援车，按奥迪标准管理。'
+    role: 'MG首站套信息 + 规范试驾（或高新收尾）',
+    repair: 'T1级：19年老店，上汽销售/售后双六星；西南大配件库房、备替换车与救援车，按奥迪标准管理。'
+  },
+  {
+    id: 'byd_xingshida', brand: 'BYD', route: 'A', tag: '比① (A①旁)',
+    name: '比亚迪海洋网 · 成都兴世达 4S 店',
+    group: '兴世达系（高新区补贴大店 · 距新元素300米）',
+    addr: '成都市高新区火车南站西路1958号',
+    phone: '028-62028699',
+    role: '电联确认有无230+天神之眼B现车 + 套高新底价',
+    repair: 'T1级：老牌高新区海洋网主力4S店，完整独立售后车间与三电维保能力，高新区政府消费补贴白名单。'
   },
   {
     id: 'warn288', brand: 'WARN', route: 'A', tag: '⚠ 避坑',
@@ -728,8 +721,8 @@ const STORES = [
     group: '成都万友翔宇（长安央企直属子公司）',
     addr: '成都市高新区益新大道688号1号A区',
     phone: '028-85111663',
-    role: '央企套标准底价 + 试驾 + 问高新区补',
-    repair: 'T1级：全链条央企嫡系，原厂三电权威、L06磁流变/智驾标定对接厂家研发最稳，高新区补贴白名单。'
+    role: '央企套标准底价 + 试驾L06 + 问高新区补',
+    repair: 'T1级：全链条央企嫡系，原厂三电权威、L06磁流变/智驾标定对接厂家研发最稳。'
   },
   {
     id: 'dp_zc_cs', brand: 'DP', route: 'A', tag: 'A③',
@@ -737,8 +730,8 @@ const STORES = [
     group: '四川众诚实业（民营龙头 · 区别于万友）',
     addr: '成都市武侯区智星二路18号',
     phone: '400-993-8708',
-    role: '亮底牌压价（赠品/现金比国企灵活）',
-    repair: 'T1级：国家一类维修企业，自建大型车间配举升机、四轮定位、大梁校正仪与大型进口烤漆房，大事故钣喷一站闭环。'
+    role: '亮万友底牌压价（赠品/现金更灵活）',
+    repair: 'T1级：国家一类维修企业，自建大型车间配举升机、四轮定位、大梁校正仪与大型进口烤漆房。'
   },
   {
     id: 'mg_guangjue', brand: 'MG', route: 'A', tag: 'A④',
@@ -746,17 +739,17 @@ const STORES = [
     group: '本土实业/明宇系关联资本（区别于新元素）',
     addr: '成都市双流区东升街道龙桥路112号科龙汽车园',
     phone: '028-61675800',
-    role: '亮底牌终极压价 + 看双流消费券',
-    repair: 'T1级：上汽四川样板旗舰店，1,200㎡独立车间 + 20个维修工位 + 15名专修技师，五星维修诚信企业，修车几乎不排队。'
+    role: '亮新元素底牌终极压价 + 看双流券',
+    repair: 'T1级：上汽四川样板旗舰，1,200㎡车间 + 20个工位 + 15名专修技师，五星维修企业，基本不排队。'
   },
   {
-    id: 'dp_wuqing', brand: 'DP', route: 'A', tag: 'A备选',
-    name: '深蓝汽车 · 武青南路店（备选）',
-    group: '宣池汽车集团',
-    addr: '成都市武侯区武青南路28号',
-    phone: '400-840-1520',
-    role: '西三环内外备选（与万友/众诚不同老板）',
-    repair: 'T1级：六位一体完整综合4S体系，西门用户维保方便。'
+    id: 'byd_ganghong', brand: 'BYD', route: 'A', tag: '比② (A④同街)',
+    name: '比亚迪海洋网 · 成都港宏博泰 4S 店',
+    group: '港宏汽车集团（本土巨头 · 区别于兴世达）',
+    addr: '成都市双流区东升街道龙桥路168号',
+    phone: '028-88685555',
+    role: '与广爵MG同街！拿兴世达报价压230+B底价',
+    repair: 'T1级：港宏大集团旗下旗舰，资金稳健、双流消费券白名单，拥有大型标准4S维保及钣喷车间。'
   },
   {
     id: 'mg_jinshun_cd', brand: 'MG', route: 'B', tag: 'B①',
@@ -777,6 +770,42 @@ const STORES = [
     repair: 'T1级：专营名爵16年+、连续十多年双五星售后，支持大成都免费上门基础保养 + 免费道路救援。'
   },
   {
+    id: 'dp_zc_ch', brand: 'DP', route: 'B', tag: 'B④a',
+    name: '深蓝汽车 · 众诚成华店（B④二选一）',
+    group: '四川众诚实业（勿和锦江店重复留号）',
+    addr: '成都市成华区东三环路二段85号附1号',
+    phone: '400-901-0537',
+    role: '亮万友/MG底牌压价（紧邻87号比亚迪）',
+    repair: 'T1级：众诚一类维修旗舰，自带大型烤漆房与大梁校正仪。'
+  },
+  {
+    id: 'byd_jintai', brand: 'BYD', route: 'B', tag: '比东1 (85号旁)',
+    name: '比亚迪海洋网 · 成都锦泰鑫洋 4S 店',
+    group: '锦泰集团（与西物不同老板 · 就在85号隔壁）',
+    addr: '成都市成华区东三环路二段87号附1号',
+    phone: '028-84217777',
+    role: '跟众诚深蓝门挨门，顺路问230+B现车',
+    repair: 'T1级：锦泰集团旗下成华主力海洋网4S店，完整售后维保体系，入围成华消费补贴。'
+  },
+  {
+    id: 'dp_zc_jj', brand: 'DP', route: 'B', tag: 'B④b',
+    name: '深蓝汽车 · 众诚锦江店（B④二选一）',
+    group: '四川众诚实业（勿和成华店重复留号）',
+    addr: '成都市锦江区锦逸路49号',
+    phone: '400-865-2112',
+    role: '亮万友/MG底牌压价（三圣乡方向）',
+    repair: 'T1级：4.9分高口碑一类大店，全成都众诚网点体系互通。'
+  },
+  {
+    id: 'byd_xiwu', brand: 'BYD', route: 'B', tag: '比东2 (三圣乡)',
+    name: '比亚迪海洋网 · 成都西物海翔 4S 店',
+    group: '四川西物集团（省属老牌国企 · 区别于锦泰）',
+    addr: '成都市锦江区成龙大道一段1999号',
+    phone: '028-86966669',
+    role: '国企西物稳健兜底，与锦泰鑫洋互相压价',
+    repair: 'T1级：省属国企西物旗下旗舰海洋网，售后车间规模大、三电与配件调拨规范可靠。'
+  },
+  {
     id: 'dp_wanyou_lq', brand: 'DP', route: 'B', tag: 'B③',
     name: '深蓝汽车 · 万友龙泉店',
     group: '成都万友锦城（长安央企直属）',
@@ -786,22 +815,13 @@ const STORES = [
     repair: 'T1级：万友大型汽车园区，备件周转快，三电及磁流变标定原厂技术权威强。'
   },
   {
-    id: 'dp_zc_ch', brand: 'DP', route: 'B', tag: 'B④a',
-    name: '深蓝汽车 · 众诚成华店（B④二选一）',
-    group: '四川众诚实业（注意勿和锦江店重复留号）',
-    addr: '成都市成华区东三环路二段85号附1号',
-    phone: '400-901-0537',
-    role: '亮万友/MG底牌压价（城北/成华选此家）',
-    repair: 'T1级：众诚一类维修旗舰，自带大型烤漆房与大梁校正仪。'
-  },
-  {
-    id: 'dp_zc_jj', brand: 'DP', route: 'B', tag: 'B④b',
-    name: '深蓝汽车 · 众诚锦江店（B④二选一）',
-    group: '四川众诚实业（注意勿和成华店重复留号）',
-    addr: '成都市锦江区锦逸路49号',
-    phone: '400-865-2112',
-    role: '亮万友/MG底牌压价（城东南/三圣乡选此家）',
-    repair: 'T1级：4.9分高口碑一类大店，全成都众诚网点体系互通。'
+    id: 'byd_ruian', brand: 'BYD', route: 'B', tag: '比龙 (同街666)',
+    name: '比亚迪海洋网 · 成都瑞安海翔 4S 店',
+    group: '海翔系',
+    addr: '成都市龙泉驿区经开区南二路666号',
+    phone: '400-819-0687',
+    role: '与万友深蓝同条南二路，顺路查现车',
+    repair: 'T1级：龙泉经开区标准海洋网4S店，日常快保与事故维修齐全。'
   },
   {
     id: 'dp_wanyou_jn', brand: 'DP', route: 'W', tag: '城西T1',
@@ -824,16 +844,15 @@ const STORES = [
 ];
 
 const CHECKLIST_ITEMS = [
-  '带齐驾驶证、身份证；出发前电话确认店内有 MG 07 混动激光版 / 27款 L06 560U 试驾车',
+  '带齐驾驶证、身份证；出门前先拨号问清比亚迪店有没有“230+天神之眼B”现车，及MG07/L06试驾车',
   '进门先问清“当月高新/双流/成华区级消费补贴名额及是否与厂补冲突”',
-  '试驾必跑一段“无保护左转 + 电动车混行窄路”，对比 Momenta R7 与深蓝端到端的智驾接管率',
-  '必去售后车间逛2分钟：看举升机数量（≥10台优）、高压三电绝缘区、问是否自带烤漆房',
-  '路过益新大道288号绝对不留手机号；同集团B④成华/锦江店只去一家',
-  '每家店拿书面全款落地预算单拍照（录进本页面“报价PK”），作为下一家压价筹码'
+  '试驾必跑一段“无保护左转 + 电动车混行窄路”，对比 Momenta R7、深蓝端到端、天神之眼B 接管率',
+  '必去售后车间逛2分钟：数举升机工位（≥10台优）、看高压三电绝缘区、问是否自带烤漆房',
+  '路过益新大道288号绝对不留手机号；遇到加装了天神之眼B的海豹06现车，必查B柱生产日期砍价',
+  '每家店拿书面全款落地预算单拍照（录进本页面“报价PK”），跨集团压出最终底价'
 ];
 
-// ==================== STATE ====================
-const LS_KEY = 'cd_4s_helper_v2';
+const LS_KEY = 'cd_4s_helper_v3';
 let state = { storeStatus: {}, quotes: [], checks: {} };
 let currentPhotoBase64 = '';
 let currentStoreFilter = 'all';
@@ -841,7 +860,7 @@ let currentQuoteFilter = 'all';
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(LS_KEY) || localStorage.getItem('cd_4s_helper_v1');
+    const raw = localStorage.getItem(LS_KEY) || localStorage.getItem('cd_4s_helper_v2') || localStorage.getItem('cd_4s_helper_v1');
     if (raw) state = Object.assign({ storeStatus: {}, quotes: [], checks: {} }, JSON.parse(raw));
   } catch (e) {}
 }
@@ -854,9 +873,9 @@ function saveState() {
   updateTopStats();
 }
 
-// ==================== MAP PAN & PINCH-ZOOM ENGINE ====================
-const MAP_W = 1080, MAP_H = 650;
-let mapScale = 1, mapTx = 0, mapTy = 0, minScale = 0.3, maxScale = 2.8;
+// ==================== MAP GESTURES ====================
+const MAP_W = 1120, MAP_H = 680;
+let mapScale = 1, mapTx = 0, mapTy = 0, minScale = 0.28, maxScale = 2.8;
 const mapViewport = document.getElementById('mapViewport');
 const mapCanvas = document.getElementById('mapCanvas');
 
@@ -867,7 +886,6 @@ function applyMapTransform(smooth = false) {
   } else {
     mapCanvas.classList.remove('smooth');
   }
-  // Soft boundary clamping so user never loses the map off-screen
   const vw = mapViewport.clientWidth;
   const vh = mapViewport.clientHeight;
   const sw = MAP_W * mapScale;
@@ -876,7 +894,6 @@ function applyMapTransform(smooth = false) {
   const padY = Math.min(vh * 0.45, 140);
   mapTx = Math.min(vw - padX, Math.max(padX - sw, mapTx));
   mapTy = Math.min(vh - padY, Math.max(padY - sh, mapTy));
-
   mapCanvas.style.transform = `translate3d(${mapTx}px, ${mapTy}px, 0) scale(${mapScale})`;
 }
 
@@ -884,9 +901,8 @@ function resetMapView(smooth = false) {
   const vw = mapViewport.clientWidth || 360;
   const vh = mapViewport.clientHeight || 360;
   const fit = Math.min(vw / MAP_W, vh / MAP_H);
-  // Start slightly zoomed in on mobile so labels are readable immediately
-  minScale = Math.max(0.28, fit * 0.92);
-  mapScale = vw < 700 ? Math.max(fit, 0.56) : fit;
+  minScale = Math.max(0.26, fit * 0.92);
+  mapScale = vw < 700 ? Math.max(fit, 0.54) : fit;
   mapTx = (vw - MAP_W * mapScale) / 2;
   mapTy = (vh - MAP_H * mapScale) / 2;
   applyMapTransform(smooth);
@@ -910,40 +926,29 @@ function toggleFullscreenMap() {
   const shell = document.getElementById('mapShell');
   const btn = document.getElementById('fsBtn');
   shell.classList.toggle('fullscreen');
-  const isFs = shell.classList.contains('fullscreen');
-  btn.textContent = isFs ? '✕' : '⛶';
+  btn.textContent = shell.classList.contains('fullscreen') ? '✕' : '⛶';
   setTimeout(() => resetMapView(true), 40);
 }
 
 function initMapGestures() {
-  let isDragging = false;
-  let startX = 0, startY = 0, totalMove = 0;
+  let isDragging = false, startX = 0, startY = 0, totalMove = 0;
   let lastTouchDist = 0, lastMidX = 0, lastMidY = 0;
   let lastTapTime = 0, lastTapX = 0, lastTapY = 0;
   let tapTargetNode = null;
 
-  function getDist(t1, t2) {
-    return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-  }
-  function getMid(t1, t2) {
+  const getDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+  const getMid = (t1, t2) => {
     const r = mapViewport.getBoundingClientRect();
-    return {
-      x: (t1.clientX + t2.clientX) / 2 - r.left,
-      y: (t1.clientY + t2.clientY) / 2 - r.top
-    };
-  }
+    return { x: (t1.clientX + t2.clientX) / 2 - r.left, y: (t1.clientY + t2.clientY) / 2 - r.top };
+  };
 
-  // Touch events (Pinch-to-zoom + 1-finger pan + double-tap + node tap)
   mapViewport.addEventListener('touchstart', e => {
     if (e.touches.length === 1) {
-      isDragging = true;
-      totalMove = 0;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
+      isDragging = true; totalMove = 0;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
       tapTargetNode = e.target.closest('.map-node');
     } else if (e.touches.length === 2) {
-      isDragging = false;
-      tapTargetNode = null;
+      isDragging = false; tapTargetNode = null;
       lastTouchDist = getDist(e.touches[0], e.touches[1]);
       const mid = getMid(e.touches[0], e.touches[1]);
       lastMidX = mid.x; lastMidY = mid.y;
@@ -951,27 +956,19 @@ function initMapGestures() {
   }, { passive: false });
 
   mapViewport.addEventListener('touchmove', e => {
-    e.preventDefault(); // Block browser scroll/zoom conflict inside map
+    e.preventDefault();
     if (e.touches.length === 1 && isDragging) {
-      const dx = e.touches[0].clientX - startX;
-      const dy = e.touches[0].clientY - startY;
+      const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
       totalMove += Math.hypot(dx, dy);
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      mapTx += dx;
-      mapTy += dy;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+      mapTx += dx; mapTy += dy;
       applyMapTransform(false);
     } else if (e.touches.length === 2) {
       const dist = getDist(e.touches[0], e.touches[1]);
       const mid = getMid(e.touches[0], e.touches[1]);
-      mapTx += mid.x - lastMidX;
-      mapTy += mid.y - lastMidY;
-      if (lastTouchDist > 0) {
-        const ratio = dist / lastTouchDist;
-        zoomBy(ratio, mid.x, mid.y);
-      }
-      lastTouchDist = dist;
-      lastMidX = mid.x; lastMidY = mid.y;
+      mapTx += mid.x - lastMidX; mapTy += mid.y - lastMidY;
+      if (lastTouchDist > 0) zoomBy(dist / lastTouchDist, mid.x, mid.y);
+      lastTouchDist = dist; lastMidX = mid.x; lastMidY = mid.y;
     }
   }, { passive: false });
 
@@ -979,45 +976,33 @@ function initMapGestures() {
     if (e.touches.length === 0 && isDragging) {
       isDragging = false;
       if (totalMove < 8) {
-        // Genuine tap!
         if (tapTargetNode) {
           openMapPopup(tapTargetNode.dataset.store);
         } else {
-          // Check double tap on empty area (or close popup)
-          const now = Date.now();
-          const r = mapViewport.getBoundingClientRect();
+          const now = Date.now(), r = mapViewport.getBoundingClientRect();
           const tx = startX - r.left, ty = startY - r.top;
           if (now - lastTapTime < 280 && Math.hypot(tx - lastTapX, ty - lastTapY) < 35) {
-            if (mapScale < 1.25) zoomBy(1.7, tx, ty);
-            else resetMapView(true);
+            if (mapScale < 1.25) zoomBy(1.7, tx, ty); else resetMapView(true);
             lastTapTime = 0;
           } else {
-            lastTapTime = now;
-            lastTapX = tx; lastTapY = ty;
+            lastTapTime = now; lastTapX = tx; lastTapY = ty;
             closeMapPopup();
           }
         }
       }
     } else if (e.touches.length === 1) {
-      // Dropped from 2 fingers to 1 finger smoothly
-      isDragging = true;
-      totalMove = 20; // Don't treat pinch release as tap
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
+      isDragging = true; totalMove = 20;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
     }
   });
 
-  // Mouse support (Desktop drag & wheel zoom)
   mapViewport.addEventListener('mousedown', e => {
-    isDragging = true;
-    totalMove = 0;
-    startX = e.clientX; startY = e.clientY;
+    isDragging = true; totalMove = 0; startX = e.clientX; startY = e.clientY;
     tapTargetNode = e.target.closest('.map-node');
   });
   window.addEventListener('mousemove', e => {
     if (!isDragging) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
     totalMove += Math.hypot(dx, dy);
     startX = e.clientX; startY = e.clientY;
     mapTx += dx; mapTy += dy;
@@ -1034,8 +1019,7 @@ function initMapGestures() {
   mapViewport.addEventListener('wheel', e => {
     e.preventDefault();
     const r = mapViewport.getBoundingClientRect();
-    const factor = e.deltaY < 0 ? 1.14 : 0.88;
-    zoomBy(factor, e.clientX - r.left, e.clientY - r.top);
+    zoomBy(e.deltaY < 0 ? 1.14 : 0.88, e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
 }
 
@@ -1043,7 +1027,7 @@ function openMapPopup(storeId) {
   const s = STORES.find(x => x.id === storeId);
   if (!s) return;
   const popup = document.getElementById('mapPopup');
-  const bCls = s.brand === 'MG' ? 'badge-mg' : (s.brand === 'DP' ? 'badge-dp' : 'badge-warn');
+  const bCls = s.brand === 'MG' ? 'badge-mg' : (s.brand === 'DP' ? 'badge-dp' : (s.brand === 'BYD' ? 'badge-byd' : 'badge-warn'));
   const amapUrl = `https://uri.amap.com/search?keyword=${encodeURIComponent(s.addr)}`;
 
   popup.innerHTML = `
@@ -1058,24 +1042,20 @@ function openMapPopup(storeId) {
     <div style="font-size:11.8px;background:#f8fafc;padding:6px 8px;border-radius:7px;margin-bottom:8px;color:#334155;">${s.repair}</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
       <a class="btn btn-outline btn-sm" href="${amapUrl}" target="_blank">🧭 高德导航</a>
-      ${s.phone ? `<a class="btn btn-outline btn-sm" href="tel:${s.phone}">📞 拨号</a>` : ''}
+      ${s.phone ? `<a class="btn btn-outline btn-sm" href="tel:${s.phone}">📞 拨号问现车</a>` : ''}
       ${s.brand !== 'WARN' ? `<button class="btn btn-primary btn-sm" onclick="openQuoteModal('${s.id}')">+ 记这家报价</button>` : ''}
       <button class="btn btn-outline btn-sm" onclick="jumpToStoreCard('${s.id}')">进门店页</button>
     </div>
   `;
   popup.classList.add('open');
 }
-
-function closeMapPopup() {
-  document.getElementById('mapPopup').classList.remove('open');
-}
+function closeMapPopup() { document.getElementById('mapPopup').classList.remove('open'); }
 
 function jumpToStoreCard(storeId) {
   const shell = document.getElementById('mapShell');
   if (shell.classList.contains('fullscreen')) toggleFullscreenMap();
   closeMapPopup();
-  const navBtns = document.querySelectorAll('.nav-item');
-  switchTab('stores', navBtns[1]);
+  switchTab('stores', document.querySelectorAll('.nav-item')[1]);
   filterStores('all', document.querySelector('#tab-stores .chip'));
   setTimeout(() => {
     const el = document.getElementById('sc-' + storeId);
@@ -1099,11 +1079,8 @@ window.addEventListener('DOMContentLoaded', () => {
   initMapGestures();
   resetMapView(false);
 });
-
 window.addEventListener('resize', () => {
-  if (document.getElementById('tab-map').classList.contains('active')) {
-    resetMapView(false);
-  }
+  if (document.getElementById('tab-map').classList.contains('active')) resetMapView(false);
 });
 
 function switchTab(tabId, btn) {
@@ -1118,7 +1095,7 @@ function switchTab(tabId, btn) {
 function updateTopStats() {
   const visited = Object.values(state.storeStatus).filter(v => v && v !== 'todo').length;
   const qCount = state.quotes.length;
-  let minStr = 'MG基准 12.68万 | 560U基准 13.7万';
+  let minStr = 'MG 12.68万 | 560U ~13.7万 | 海豹230+B 目标≤13.5万';
   if (qCount > 0) {
     const minQ = [...state.quotes].sort((a,b) => a.netTotal - b.netTotal)[0];
     minStr = `当前最低净成本 ${(minQ.netTotal / 10000).toFixed(2)}万 (${escapeHtml(minQ.model.split(' ')[0])})`;
@@ -1135,12 +1112,8 @@ function setRouteMode(mode, btn) {
   btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
   btn.classList.add('active');
 
-  const svgA1 = document.getElementById('svg-A1');
-  const svgA2 = document.getElementById('svg-A2');
-  const svgB  = document.getElementById('svg-B');
-  const nA = document.getElementById('nodes-A');
-  const nB = document.getElementById('nodes-B');
-  const nW = document.getElementById('nodes-W');
+  const svgA1 = document.getElementById('svg-A1'), svgA2 = document.getElementById('svg-A2'), svgB = document.getElementById('svg-B');
+  const nA = document.getElementById('nodes-A'), nB = document.getElementById('nodes-B'), nW = document.getElementById('nodes-W');
   const tips = document.getElementById('routeTipsBox');
 
   document.getElementById('m-a-new').textContent = 'A①';
@@ -1149,44 +1122,25 @@ function setRouteMode(mode, btn) {
   document.getElementById('m-a-gj').textContent  = 'A④';
 
   if (mode === 'A2') {
-    svgA1.classList.add('hidden');
-    svgA2.classList.remove('hidden');
-    svgB.className.baseVal = 'dimmed';
-    nA.className.baseVal = 'active-el';
-    nB.className.baseVal = 'dimmed';
-    nW.className.baseVal = 'dimmed';
+    svgA1.classList.add('hidden'); svgA2.classList.remove('hidden'); svgB.className.baseVal = 'dimmed';
+    nA.className.baseVal = 'active-el'; nB.className.baseVal = 'dimmed'; nW.className.baseVal = 'dimmed';
     document.getElementById('m-a-wy').textContent  = '①';
     document.getElementById('m-a-zc').textContent  = '②';
     document.getElementById('m-a-gj').textContent  = '③';
     document.getElementById('m-a-new').textContent = '④';
-    tips.innerHTML = '• <b>路线 A2（同品牌连跑）</b>：①万友深蓝688 → ②众诚深蓝18 → ③广爵MG112 → ④新元素MG1689(高新收尾)。驾驶感受连着对比最清楚！';
+    tips.innerHTML = '• <b>路线 A2（同品牌连跑）</b>：益新万友深蓝 → 众诚深蓝 → 双流广爵MG(+旁比亚迪港宏博泰) → 回城高新新元素MG(+旁比亚迪兴世达)。';
   } else if (mode === 'A1') {
-    svgA1.classList.remove('hidden');
-    svgA2.classList.add('hidden');
-    svgA1.className.baseVal = 'active-el';
-    svgB.className.baseVal  = 'dimmed';
-    nA.className.baseVal = 'active-el';
-    nB.className.baseVal = 'dimmed';
-    nW.className.baseVal = 'dimmed';
-    tips.innerHTML = '• <b>路线 A1（推荐交叉闭环）</b>：新元素MG(套价) → 万友深蓝688(套价) → 众诚深蓝18(亮底牌压价) → 广爵MG(终极压价)。全程零折返！';
+    svgA1.classList.remove('hidden'); svgA2.classList.add('hidden'); svgA1.className.baseVal = 'active-el'; svgB.className.baseVal = 'dimmed';
+    nA.className.baseVal = 'active-el'; nB.className.baseVal = 'dimmed'; nW.className.baseVal = 'dimmed';
+    tips.innerHTML = '• <b>路线 A1（零折返推荐）</b>：新元素MG → <b>顺进比亚迪兴世达</b> → 万友深蓝 → 众诚深蓝 → 广爵MG → <b>顺进比亚迪港宏博泰</b>。';
   } else if (mode === 'B') {
-    svgA1.classList.remove('hidden');
-    svgA2.classList.add('hidden');
-    svgA1.className.baseVal = 'dimmed';
-    svgB.className.baseVal  = 'active-el';
-    nA.className.baseVal = 'dimmed';
-    nB.className.baseVal = 'active-el';
-    nW.className.baseVal = 'dimmed';
-    tips.innerHTML = '• <b>路线 B（城东防撞单）</b>：①金顺智远MG → ②众合名扬MG → ③万友龙泉深蓝 → ④众诚成华/锦江<b>二选一</b>（同集团勿重复留号）。';
+    svgA1.classList.remove('hidden'); svgA2.classList.add('hidden'); svgA1.className.baseVal = 'dimmed'; svgB.className.baseVal = 'active-el';
+    nA.className.baseVal = 'dimmed'; nB.className.baseVal = 'active-el'; nW.className.baseVal = 'dimmed';
+    tips.innerHTML = '• <b>路线 B（城东线）</b>：金顺MG → 众合名扬MG → 万友龙泉深蓝(旁瑞安比亚迪) → 众诚深蓝(成华85/锦江49二选一) + <b>旁锦泰比亚迪(87)/西物比亚迪(三圣乡)互压</b>！';
   } else {
-    svgA1.classList.remove('hidden');
-    svgA2.classList.add('hidden');
-    svgA1.className.baseVal = 'active-el';
-    svgB.className.baseVal  = 'active-el';
-    nA.className.baseVal = 'active-el';
-    nB.className.baseVal = 'active-el';
-    nW.className.baseVal = 'active-el';
-    tips.innerHTML = '• <b>路线 A1（推荐）</b>：新元素MG(套价) → 万友深蓝688(套价) → 众诚深蓝18(亮底牌压价) → 广爵MG(亮底牌终极压价)。<br>• <b>防撞单铁律</b>：路过<b>益新大道288号</b>千万别进店留电话，它和智星二路18号同属众诚集团，留了号会锁死压价空间！';
+    svgA1.classList.remove('hidden'); svgA2.classList.add('hidden'); svgA1.className.baseVal = 'active-el'; svgB.className.baseVal = 'active-el';
+    nA.className.baseVal = 'active-el'; nB.className.baseVal = 'active-el'; nW.className.baseVal = 'active-el';
+    tips.innerHTML = '• <b>路线 A1（城南—双流推荐）</b>：新元素MG(1689) → <b>顺脚进比亚迪兴世达(1958)</b> → 万友深蓝(688) → 众诚深蓝(18) → 广爵MG(112) → <b>顺脚进比亚迪港宏博泰(168)</b>。<br>• <b>防撞单提示</b>：益新大道288号别进；两家比亚迪（兴世达 vs 港宏博泰）老板不同，刚好互相压“230+天神之眼B”现车价！';
   }
 }
 
@@ -1205,29 +1159,28 @@ function renderStores() {
   const list = STORES.filter(s => {
     if (currentStoreFilter === 'all') return true;
     if (currentStoreFilter === 'A' || currentStoreFilter === 'B') return s.route === currentStoreFilter;
-    if (currentStoreFilter === 'MG') return s.brand === 'MG';
-    if (currentStoreFilter === 'DP') return s.brand === 'DP';
-    return true;
+    return s.brand === currentStoreFilter;
   });
 
   wrap.innerHTML = list.map(s => {
     const st = state.storeStatus[s.id] || 'todo';
     const qCount = state.quotes.filter(q => q.storeId === s.id).length;
-    const cls = s.brand === 'MG' ? 'mg' : (s.brand === 'DP' ? 'dp' : 'warn');
-    const bCls = s.brand === 'MG' ? 'badge-mg' : (s.brand === 'DP' ? 'badge-dp' : 'badge-warn');
+    const cls = s.brand === 'MG' ? 'mg' : (s.brand === 'DP' ? 'dp' : (s.brand === 'BYD' ? 'byd' : 'warn'));
+    const bCls = s.brand === 'MG' ? 'badge-mg' : (s.brand === 'DP' ? 'badge-dp' : (s.brand === 'BYD' ? 'badge-byd' : 'badge-warn'));
+    const brandName = s.brand === 'MG' ? 'MG名爵' : (s.brand === 'DP' ? '深蓝汽车' : (s.brand === 'BYD' ? '比亚迪海洋' : '避坑提示'));
     const amapUrl = `https://uri.amap.com/search?keyword=${encodeURIComponent(s.addr)}`;
 
     return `
       <div class="store-card ${cls}" id="sc-${s.id}">
         <div class="store-head">
           <div>
-            <span class="badge ${bCls}">${s.tag} · ${s.brand === 'MG' ? 'MG名爵' : (s.brand === 'DP' ? '深蓝汽车' : '避坑提示')}</span>
+            <span class="badge ${bCls}">${s.tag} · ${brandName}</span>
             ${qCount > 0 ? `<span class="badge badge-ok">已录 ${qCount} 份报价</span>` : ''}
           </div>
           ${s.brand !== 'WARN' ? `
             <select class="status-select" onchange="setStoreStatus('${s.id}', this.value)">
               <option value="todo" ${st==='todo'?'selected':''}>🕒 待前往</option>
-              <option value="tested" ${st==='tested'?'selected':''}>🚘 已试驾</option>
+              <option value="tested" ${st==='tested'?'selected':''}>🚘 已试驾/问现车</option>
               <option value="quoted" ${st==='quoted'?'selected':''}>💰 已拿报价</option>
             </select>
           ` : ''}
@@ -1308,6 +1261,9 @@ function openQuoteModal(presetStoreId, editQuoteId) {
     if (presetStoreId.startsWith('mg_')) {
       document.getElementById('q-model').value = 'MG 07 245激光版';
       document.getElementById('q-bare').value = '11.59';
+    } else if (presetStoreId.startsWith('byd_')) {
+      document.getElementById('q-model').value = '海豹06 DM-i 230尊享+天神之眼B';
+      document.getElementById('q-bare').value = '12.40';
     } else {
       document.getElementById('q-model').value = '深蓝 L06 560U(纯电)';
       document.getElementById('q-bare').value = '12.69';
@@ -1318,24 +1274,18 @@ function openQuoteModal(presetStoreId, editQuoteId) {
   document.getElementById('quoteModal').classList.add('open');
 }
 
-function closeQuoteModal() {
-  document.getElementById('quoteModal').classList.remove('open');
-}
-
+function closeQuoteModal() { document.getElementById('quoteModal').classList.remove('open'); }
 function toggleLoanInput() {
   const pay = document.getElementById('q-pay').value;
   document.getElementById('q-interest-wrap').style.display = pay === '常规/高息贷' ? 'block' : 'none';
   if (pay !== '常规/高息贷') document.getElementById('q-interest').value = 0;
 }
-
 function autoCalcTax() {
   const bareWan = parseFloat(document.getElementById('q-bare').value);
   if (!isNaN(bareWan) && bareWan > 0) {
-    const bare = bareWan * 10000;
-    document.getElementById('q-tax').value = Math.round((bare / 1.13) * 0.05);
+    document.getElementById('q-tax').value = Math.round(((bareWan * 10000) / 1.13) * 0.05);
   }
 }
-
 function getFormTotals() {
   const bare = Math.round((parseFloat(document.getElementById('q-bare').value) || 0) * 10000);
   const tax = parseInt(document.getElementById('q-tax').value) || 0;
@@ -1348,7 +1298,6 @@ function getFormTotals() {
   const netTotal = Math.max(0, total - sub);
   return { bare, tax, ins, plate, fee, interest, sub, total, netTotal };
 }
-
 function updateLivePreview() {
   const t = getFormTotals();
   document.getElementById('lp-total').textContent = t.bare > 0 ? (t.total / 10000).toFixed(2) + ' 万' : '-- 万';
@@ -1376,7 +1325,6 @@ function handlePhoto(e) {
   };
   reader.readAsDataURL(file);
 }
-
 function clearPhoto() {
   currentPhotoBase64 = '';
   document.getElementById('q-photo').value = '';
@@ -1420,20 +1368,13 @@ function saveQuote(e) {
   }
   if (storeId !== 'custom') state.storeStatus[storeId] = 'quoted';
 
-  saveState();
-  closeQuoteModal();
-  renderStores();
-  renderQuotes();
-  showToast('报价单已保存！');
+  saveState(); closeQuoteModal(); renderStores(); renderQuotes(); showToast('报价单已保存！');
 }
 
 function deleteQuote(id) {
   if (!confirm('确定删除这条报价单吗？')) return;
   state.quotes = state.quotes.filter(q => q.id !== id);
-  saveState();
-  renderStores();
-  renderQuotes();
-  showToast('已删除');
+  saveState(); renderStores(); renderQuotes(); showToast('已删除');
 }
 
 function filterQuotes(model, btn) {
@@ -1461,6 +1402,16 @@ function getVerdict(q) {
     if (b <= 13.20 && !hasFee) return { cls: 'badge-warn', text: '🟡 1.5万优惠线 (仍含少许溢价)' };
     return { cls: 'badge-mg', text: '🔴 溢价泡沫高 (慎买)' };
   }
+  if (q.model === '海豹06 DM-i 230尊享+天神之眼B') {
+    if (b <= 12.40 && !hasFee) return { cls: 'badge-ok', text: '🟢 选装包7折神价 (真香)' };
+    if (b <= 12.70 && !hasFee) return { cls: 'badge-warn', text: '🟡 合格底线价 (看品牌可买)' };
+    return { cls: 'badge-mg', text: '🔴 偏贵 (不如上320或买MG07)' };
+  }
+  if (q.model === '海豹06 DM-i 320旗舰') {
+    if (b <= 13.40 && !hasFee) return { cls: 'badge-ok', text: '🟢 暗降力度很大 (难得)' };
+    if (b <= 13.80) return { cls: 'badge-warn', text: '🟡 常规年底暗优惠' };
+    return { cls: 'badge-mg', text: '🔴 几乎无优惠 (比MG07贵2.7万)' };
+  }
   return { cls: 'badge-gray', text: '自定义对比' };
 }
 
@@ -1474,7 +1425,7 @@ function renderQuotes() {
       <div class="card" style="text-align:center;padding:28px 16px;">
         <div style="font-size:32px;margin-bottom:6px;">📝</div>
         <div style="font-size:14px;font-weight:700;margin-bottom:4px;">还没有录入报价单</div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">周末逛店时点击上方“+ 添加报价单”，自动算购置税、落地总价与性价比评级！</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">周末逛店时点击上方“+ 添加报价单”，自动算购置税、落地总价与性价比红绿灯！</div>
         <button class="btn btn-primary btn-sm" onclick="openQuoteModal()">立即记第一张报价</button>
       </div>
     `;
@@ -1527,7 +1478,7 @@ function renderQuotes() {
   }).join('');
 }
 
-// ==================== LOAN TRAP CALCULATOR ====================
+// ==================== CALCULATOR & CHECKLIST ====================
 function calcLoanTrap() {
   const disc = parseFloat(document.getElementById('lc-disc').value) || 0;
   const amt  = parseFloat(document.getElementById('lc-amt').value) || 0;
@@ -1545,7 +1496,6 @@ function calcLoanTrap() {
   }
 }
 
-// ==================== CHECKLIST & EXPORT ====================
 function renderChecklist() {
   document.getElementById('checklistWrap').innerHTML = CHECKLIST_ITEMS.map((txt, i) => {
     const done = !!state.checks[i];
@@ -1557,7 +1507,6 @@ function renderChecklist() {
     `;
   }).join('');
 }
-
 function toggleCheck(i, el) {
   setTimeout(() => {
     const checked = el.querySelector('input').checked;
@@ -1586,7 +1535,6 @@ function exportData() {
   a.download = `成都看车记录_${new Date().toISOString().slice(0,10)}.json`;
   a.click();
 }
-
 function importData(e) {
   const file = e.target.files[0];
   if (!file) return;
@@ -1595,9 +1543,7 @@ function importData(e) {
     try {
       const parsed = JSON.parse(ev.target.result);
       if (parsed && Array.isArray(parsed.quotes)) {
-        state = parsed;
-        saveState();
-        renderStores(); renderQuotes(); renderChecklist();
+        state = parsed; saveState(); renderStores(); renderQuotes(); renderChecklist();
         showToast('数据已成功恢复！');
       }
     } catch (err) { showToast('文件格式错误'); }
@@ -1605,7 +1551,6 @@ function importData(e) {
   r.readAsText(file);
 }
 
-// ==================== UTILS ====================
 function openLightbox(src) {
   document.getElementById('lightboxImg').src = src;
   document.getElementById('lightbox').classList.add('open');
@@ -1626,8 +1571,7 @@ function copyText(text) {
 }
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
+  t.textContent = msg; t.classList.add('show');
   clearTimeout(window._tt);
   window._tt = setTimeout(() => t.classList.remove('show'), 2000);
 }
